@@ -90,6 +90,7 @@ let package = Package(
                 .product(name: "MLXNN", package: "mlx-swift"),
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "HuggingFace", package: "swift-huggingface"),
+                .product(name: "Tokenizers", package: "swift-transformers"),
             ],
             path: "Sources/MLXAudioCodecs"
         ),
@@ -107,7 +108,8 @@ let package = Package(
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "MLXLLM", package: "mlx-swift-lm"),
                 .product(name: "HuggingFace", package: "swift-huggingface"),
-                .product(name: "Transformers", package: "swift-transformers"),
+                .product(name: "Hub", package: "swift-transformers"),
+                .product(name: "Tokenizers", package: "swift-transformers"),
             ],
             path: "Sources/MLXAudioTTS"
         ),
@@ -124,7 +126,7 @@ let package = Package(
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "MLXLLM", package: "mlx-swift-lm"),
                 .product(name: "HuggingFace", package: "swift-huggingface"),
-                .product(name: "Transformers", package: "swift-transformers"),
+                .product(name: "Tokenizers", package: "swift-transformers"),
             ],
             path: "Sources/MLXAudioSTT"
         ),
@@ -169,7 +171,8 @@ let package = Package(
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "MLXLLM", package: "mlx-swift-lm"),
                 .product(name: "HuggingFace", package: "swift-huggingface"),
-                .product(name: "Transformers", package: "swift-transformers"),
+                .product(name: "Hub", package: "swift-transformers"),
+                .product(name: "Tokenizers", package: "swift-transformers"),
             ],
             path: "Sources/MLXAudioSTS"
         ),
@@ -197,7 +200,12 @@ let package = Package(
         
         .executableTarget(
             name: "mlx-audio-swift-tts",
-            dependencies: ["MLXAudioCore", "MLXAudioTTS", "MLXAudioSTT"],
+            dependencies: [
+                "MLXAudioCore",
+                "MLXAudioTTS",
+                "MLXAudioSTT",
+                .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
+            ],
             path: "Sources/Tools/mlx-audio-swift-tts"
         ),
         .executableTarget(
@@ -234,6 +242,9 @@ let package = Package(
                 "MLXAudioLID",
                 "mlx-audio-swift-lid",
                 "MLXAudioG2P",
+                .product(name: "MLX", package: "mlx-swift"),
+                .product(name: "MLXNN", package: "mlx-swift"),
+                .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
             ],
             path: "Tests",
             resources: [
