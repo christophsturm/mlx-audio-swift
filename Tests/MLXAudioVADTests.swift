@@ -728,7 +728,7 @@ struct SmartTurnConfigTests {
 private func makeTinySmartTurnConfig(dtype: String = "float32") -> SmartTurnConfig {
     let encoder = SmartTurnEncoderConfig(
         numMelBins: 8,
-        maxSourcePositions: 64,
+        maxSourcePositions: 400,
         dModel: 16,
         encoderAttentionHeads: 2,
         encoderLayers: 1,
