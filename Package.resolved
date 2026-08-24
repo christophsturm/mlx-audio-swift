@@ -33,7 +33,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/christophsturm/mlx-swift-lm.git",
       "state" : {
-        "revision" : "578950885bcba5aea7fbd9ecf72e926d7fec65d2"
+        "revision" : "bcfbfb08f5580377328cda934cb091042343a988"
       }
     },
     {

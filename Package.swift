@@ -63,7 +63,7 @@ let package = Package(
         .package(url: "https://github.com/ml-explore/mlx-swift.git", .upToNextMajor(from: "0.30.6")),
         .package(
             url: "https://github.com/christophsturm/mlx-swift-lm.git",
-            revision: "578950885bcba5aea7fbd9ecf72e926d7fec65d2"
+            revision: "bcfbfb08f5580377328cda934cb091042343a988"
         ),
         .package(url: "https://github.com/huggingface/swift-transformers.git", .upToNextMajor(from: "1.1.6")),
         .package(url: "https://github.com/huggingface/swift-huggingface.git", .upToNextMajor(from: "0.8.1"))
