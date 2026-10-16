@@ -322,7 +322,9 @@ public final class ParakeetModel: Module, STTGenerationModel {
             return compiled
         }
 
-        let compiled: @Sendable (MLXArray) -> MLXArray = compile { [self] features in
+        // The encoder's weights are declared compile state, so the trace reads them instead of
+        // freezing them in as constants.
+        let compiled: @Sendable (MLXArray) -> MLXArray = MLX.compile(inputs: [encoder]) { [self] features in
             self.encoder(features).0
         }
         compiledEncoderFeaturesByShape[key] = compiled
@@ -904,7 +906,9 @@ private func makeCompiledTDTStep(
 
     let blankTokenArray = MLXArray(Int32(blankTokenId)).reshaped([1, 1])
 
-    return compile { arrays in
+    // The decoder and joint weights are declared compile state, so the trace reads them instead of
+    // freezing them in as constants.
+    return MLX.compile(inputs: [decoder, joint]) { arrays in
         let feature = arrays[0]
         let currentToken = arrays[1]
         let hidden = arrays[2]

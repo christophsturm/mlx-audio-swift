@@ -1,5 +1,5 @@
 {
-  "originHash" : "a2595bc1401996b11290b90ab856fa336ab1121bafa84a09dab02f96bd22c944",
+  "originHash" : "6416990d6eb9f592e675f97f2616a92b0e217170106df3e599cd3d82e19cb449",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ml-explore/mlx-swift.git",
       "state" : {
-        "revision" : "0bb916c67f4b9e5c682cbe02a42c701c93ab5021",
-        "version" : "0.31.6"
+        "revision" : "19601207e9a0de51e03ee6ec0c3c5f3784275075",
+        "version" : "0.32.3"
       }
     },
     {
@@ -33,7 +33,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/christophsturm/mlx-swift-lm.git",
       "state" : {
-        "revision" : "e0d68d9a772de8f8bd4e9dd75c45762603557119"
+        "revision" : "b316d74995ffb76e288efb5f0672222bb6b86efb"
       }
     },
     {
@@ -43,15 +43,6 @@
       "state" : {
         "revision" : "87e50f483c54e6efd60e885f7f5aa946cee68023",
         "version" : "1.2.1"
-      }
-    },
-    {
-      "identity" : "swift-argument-parser",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-argument-parser",
-      "state" : {
-        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
-        "version" : "1.8.2"
       }
     },
     {
